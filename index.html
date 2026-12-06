@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Griya Mentari Properti || Jual, Beli & Sewa Rumah, Apartemen, Ruko</title>
+<meta name="description" content="Cari rumah, apartemen, ruko, dan tanah di Jabodetabek. Filter lengkap, simulasi KPR, dan konsultasi langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#atas">Griya Mentari <b>Properti</b></a>
+    <button class="burger" id="burger" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#listing">Properti</a><a href="#kpr">Simulasi KPR</a><a href="#layanan">Layanan</a><a href="#agen">Agen</a><a href="#faq">FAQ</a>
+      <a class="btn btn-b btn-sm" href="#kontak">Konsultasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Temukan hunian yang pas untuk keluarga Anda.</h1>
+      <p>Ratusan rumah, apartemen, ruko, dan tanah di Jabodetabek dengan harga jelas, legalitas dicek, dan agen yang membantu sampai serah terima.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form class="cari" id="formCari" aria-label="Pencarian properti">
+      <div class="status-tab" id="statusTab" role="group" aria-label="Status properti">
+        <button type="button" aria-pressed="true" data-v="Semua">Semua</button>
+        <button type="button" aria-pressed="false" data-v="Dijual">Dijual</button>
+        <button type="button" aria-pressed="false" data-v="Disewa">Disewa</button>
+      </div>
+      <div class="filter">
+        <div><label for="fTipe">Tipe</label><select id="fTipe"><option>Semua</option><option>Rumah</option><option>Apartemen</option><option>Ruko</option><option>Tanah</option></select></div>
+        <div><label for="fKota">Lokasi</label><select id="fKota"><option>Semua</option></select></div>
+        <div><label for="fHarga">Harga maksimal</label><select id="fHarga"><option value="0">Semua harga</option><option value="500000000">Rp500 juta</option><option value="1000000000">Rp1 miliar</option><option value="2000000000">Rp2 miliar</option><option value="5000000000">Rp5 miliar</option></select></div>
+        <div><label for="fKT">Kamar tidur</label><select id="fKT"><option value="0">Semua</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <button class="btn btn-n" type="submit">Cari properti</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="stat"><div class="wrap">
+    <div><strong>850+</strong><span>Properti terdaftar</span></div>
+    <div><strong>1.200</strong><span>Keluarga terbantu</span></div>
+    <div><strong>6</strong><span>Kota Jabodetabek</span></div>
+    <div><strong>100%</strong><span>Legalitas dicek</span></div>
+  </div></div>
+
+  <section id="listing">
+    <div class="wrap">
+      <h2 class="judul">Properti pilihan</h2>
+      <div class="bar">
+        <p class="sub" id="hitung"></p>
+        <div class="kanan">
+          <button class="fav-btn" id="favBtn" type="button" aria-pressed="false">♡ Favorit saya</button>
+          <label for="urut" class="sr">Urutkan</label>
+          <select id="urut"><option value="baru">Terbaru</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="luas">Luas bangunan</option></select>
+          <button class="btn btn-o" id="reset" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="kpr" id="kpr">
+    <div class="wrap">
+      <div>
+        <h2 class="judul">Simulasi KPR</h2>
+        <p class="sub">Perkirakan cicilan bulanan sebelum bertemu bank. Angka bersifat estimasi dengan bunga tetap.</p>
+        <label for="kHarga">Harga properti (Rp)</label>
+        <input type="text" id="kHarga" inputmode="numeric" value="1.250.000.000">
+        <label for="kDP">Uang muka: <output id="kDPv">20</output>%</label>
+        <input type="range" id="kDP" min="10" max="70" step="5" value="20">
+        <label for="kTenor">Tenor</label>
+        <select id="kTenor"><option value="10">10 tahun</option><option value="15">15 tahun</option><option value="20" selected>20 tahun</option><option value="25">25 tahun</option></select>
+        <label for="kBunga">Bunga per tahun: <output id="kBungav">7,5</output>%</label>
+        <input type="range" id="kBunga" min="3" max="14" step="0.5" value="7.5">
+      </div>
+      <div class="hasil" aria-live="polite">
+        <small>Cicilan per bulan</small>
+        <div class="cicil" id="rCicil">Rp0</div>
+        <dl><dt>Uang muka</dt><dd id="rDP"></dd><dt>Pokok pinjaman</dt><dd id="rPokok"></dd><dt>Total bunga</dt><dd id="rBunga"></dd><dt>Total pembayaran</dt><dd id="rTotal"></dd></dl>
+        <p>Belum termasuk biaya provisi, asuransi, BPHTB, dan notaris. Gaji minimal ±3× cicilan biasanya disyaratkan bank.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan">
+    <div class="wrap">
+      <h2 class="judul">Layanan kami</h2>
+      <p class="sub">Dari mencari sampai serah terima kunci, kami dampingi setiap tahapnya.</p>
+      <div class="layanan">
+        <div><i aria-hidden="true">🔎</i><h3>Pencarian sesuai kebutuhan</h3><p>Sampaikan anggaran dan lokasi, kami kirim daftar pendek yang paling cocok.</p></div>
+        <div><i aria-hidden="true">📑</i><h3>Cek legalitas</h3><p>Sertifikat, IMB/PBG, dan pajak diperiksa sebelum Anda menandatangani apa pun.</p></div>
+        <div><i aria-hidden="true">🏦</i><h3>Bantuan KPR</h3><p>Kami hubungkan dengan bank mitra dan bantu siapkan berkas pengajuan.</p></div>
+        <div><i aria-hidden="true">🤝</i><h3>Negosiasi harga</h3><p>Agen kami mendampingi tawar-menawar agar harga tetap wajar.</p></div>
+        <div><i aria-hidden="true">🏷️</i><h3>Jual properti Anda</h3><p>Penilaian harga pasar, foto, iklan, hingga penutupan transaksi.</p></div>
+        <div><i aria-hidden="true">🔑</i><h3>Sewa dan kelola</h3><p>Cari penyewa, buat perjanjian, dan kelola pembayaran sewa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agen">
+    <div class="wrap">
+      <h2 class="judul">Agen kami</h2>
+      <p class="sub">Butuh konsultasi ? Hubungi agen professional kami dibawah ini.</p>
+      <div class="agen" id="agenList"></div>
+    </div>
+  </section>
+
+  <section class="testi">
+    <div class="wrap">
+      <h2 class="judul">Cerita pelanggan</h2>
+      <p class="sub">Contoh ulasan, ganti dengan ulasan klien asli.</p>
+      <div class="tk">
+        <figure><blockquote>Proses KPR dibantu dari awal sampai akad. Kami tidak bolak-balik ke bank.</blockquote><figcaption>Dimas & Rani, pembeli rumah di BSD</figcaption></figure>
+        <figure><blockquote>Rumah lama kami terjual dalam tiga minggu dengan harga yang sesuai harapan.</blockquote><figcaption>Pak Teguh, penjual rumah di Depok</figcaption></figure>
+        <figure><blockquote>Ruko untuk usaha kami disewa dengan perjanjian yang jelas dan adil.</blockquote><figcaption>Ibu Lani, penyewa ruko di Bekasi</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="judul">Pertanyaan umum</h2>
+      <p class="sub">Hal yang paling sering ditanyakan calon pembeli.</p>
+      <div class="faq">
+        <details><summary>Apakah ada biaya konsultasi?</summary><p>Konsultasi dan survei lokasi gratis. Komisi hanya dibayar saat transaksi berhasil.</p></details>
+        <details><summary>Berapa uang muka minimal untuk KPR?</summary><p>Umumnya 10–20% dari harga, tergantung bank dan jenis properti. Gunakan simulasi di atas untuk perkiraan.</p></details>
+        <details><summary>Apa saja biaya di luar harga properti?</summary><p>BPHTB, biaya notaris/PPAT, provisi bank, asuransi, dan biaya balik nama. Totalnya sekitar 5–8% dari harga.</p></details>
+        <details><summary>Bagaimana jika ingin menjual properti?</summary><p>Hubungi kami lewat formulir. Agen akan menilai harga pasar dan menjelaskan proses pemasarannya.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="kontak" id="kontak">
+    <div class="wrap">
+      <div>
+        <h2 class="judul">Konsultasi gratis</h2>
+        <p class="kontak-sub">Isi formulir, pesan Anda terkirim ke agen kami lewat WhatsApp.</p>
+        <p>Jl. Contoh Raya No. 88, Kota Anda<br>Senin–Sabtu, 09.00–18.00<br>WhatsApp: 0812-3456-7890</p>
+      </div>
+      <form id="formKontak" novalidate>
+        <label for="kNama">Nama</label><input id="kNama" autocomplete="name">
+        <label for="kMinat">Saya ingin</label>
+        <select id="kMinat"><option>Membeli properti</option><option>Menyewa properti</option><option>Menjual properti</option><option>Konsultasi KPR</option></select>
+        <label for="kPesan">Anggaran / lokasi yang dicari</label><input id="kPesan" placeholder="Contoh: rumah ±Rp1 M di Tangerang Selatan">
+        <div class="err" id="kErr" role="alert"></div>
+        <button class="btn btn-b btn-full" type="submit">Kirim ke WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>© <span id="tahun"></span> Griya Nusantara Properti. Data properti pada halaman ini adalah contoh.</footer>
+
+<dialog id="dlg" aria-label="Detail properti">
+  <div class="foto" id="dFoto"><button class="dtutup" id="dTutup" aria-label="Tutup detail">×</button></div>
+  <div class="dbody" id="dBody"></div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
