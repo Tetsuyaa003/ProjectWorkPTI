@@ -1,6 +1,10 @@
-// ===== UBAH DATA DI SINI =====
-const NOMOR_WHATSAPP="6281234567890"; // format 62, tanpa 0 di depan
-const DAFTAR_AGEN=[{nama:"Ma'il",profesi:"Spesialis rumah & KPR",nomorWhatsapp:"083161630194"},{nama:"Andri Budhist",profesi:"Apartemen & sewa",nomorWhatsapp:"0895403277011"},{nama:"Yogyog",profesi:"Ruko & tanah komersial",nomorWhatsapp:"08999563453"}];
+//   : :    Master Data & Configuration   : :
+const NOMOR_WHATSAPP="0812-3456-7890"; // format 62, tanpa 0 di depan
+const DAFTAR_AGEN=[
+  {nama:"Sri Mailandra",profesi:"Spesialis rumah & KPR",nomorWhatsapp:"0831-6163-0194"},
+  {nama:"Santo Sabudi",profesi:"Apartemen & sewa",nomorWhatsapp:"0895-4032-77011"},
+  {nama:"Ardi Prayoga",profesi:"Ruko & tanah komersial",nomorWhatsapp:"0899-9563-453"}
+];
 const DAFTAR_PROPERTI=[
 {id:1,nama:"Rumah 2 Lantai Cluster Hijau",tipe:"Rumah",status:"Dijual",kota:"Tangerang Selatan",area:"BSD City",harga:2350000000,jumlahKamarTidur:4,jumlahKamarMandi:3,luasTanah:120,luasBangunan:150,fitur:["Carport 2 mobil","Smart home","Taman belakang","SHM"],deskripsi:"Rumah modern dalam cluster satu pintu dengan keamanan 24 jam, dekat sekolah dan pusat belanja."},
 {id:2,nama:"Rumah Minimalis Strategis",tipe:"Rumah",status:"Dijual",kota:"Depok",area:"Cinere",harga:1250000000,jumlahKamarTidur:3,jumlahKamarMandi:2,luasTanah:90,luasBangunan:84,fitur:["Carport","Dapur bersih","SHM","Bebas banjir"],deskripsi:"Rumah siap huni dekat akses tol dan stasiun, lingkungan tenang dan ramah anak."},
@@ -11,14 +15,12 @@ const DAFTAR_PROPERTI=[
 {id:7,nama:"Tanah Kavling Siap Bangun",tipe:"Tanah",status:"Dijual",kota:"Bogor",area:"Cibinong",harga:650000000,jumlahKamarTidur:0,jumlahKamarMandi:0,luasTanah:150,luasBangunan:0,fitur:["SHM","Jalan 6 meter","Bebas banjir"],deskripsi:"Kavling datar dengan akses jalan lebar, listrik dan air tersedia di lokasi."},
 {id:8,nama:"Rumah Keluarga Besar",tipe:"Rumah",status:"Disewa",kota:"Tangerang",area:"Karawaci",harga:85000000,jumlahKamarTidur:5,jumlahKamarMandi:3,luasTanah:200,luasBangunan:220,fitur:["Kolam kecil","Garasi 3 mobil","AC semua kamar"],deskripsi:"Rumah luas untuk keluarga besar atau kantor perwakilan. Harga sewa per tahun."}
 ];
-// =============================
 
-// ===== Elemen halaman (nama deskriptif untuk id di HTML) =====
+//   : :    DOM Element Selectors   : :
 const ambilElemen=selektor=>document.querySelector(selektor);
 
-// Pencarian & daftar properti
 const formPencarian=ambilElemen("#formCari");
-const daftarTombolStatus=document.querySelectorAll("#statusTab button"); // Semua / Dijual / Disewa
+const daftarTombolStatus=document.querySelectorAll("#statusTab button");
 const filterTipe=ambilElemen("#fTipe");
 const filterKota=ambilElemen("#fKota");
 const filterHargaMaksimal=ambilElemen("#fHarga");
@@ -30,12 +32,10 @@ const teksJumlahHasil=ambilElemen("#hitung");
 const gridProperti=ambilElemen("#grid");
 const bagianListing=ambilElemen("#listing");
 
-// Dialog detail properti
 const dialogDetail=ambilElemen("#dlg");
 const fotoDetail=ambilElemen("#dFoto");
 const isiDetail=ambilElemen("#dBody");
 
-// Simulasi KPR
 const bagianKpr=ambilElemen("#kpr");
 const inputHargaKpr=ambilElemen("#kHarga");
 const sliderUangMuka=ambilElemen("#kDP");
@@ -49,7 +49,6 @@ const hasilPokokPinjaman=ambilElemen("#rPokok");
 const hasilTotalBunga=ambilElemen("#rBunga");
 const hasilTotalPembayaran=ambilElemen("#rTotal");
 
-// Agen, formulir kontak, navigasi, footer
 const kontainerAgen=ambilElemen("#agenList");
 const formKontak=ambilElemen("#formKontak");
 const inputNamaKontak=ambilElemen("#kNama");
@@ -60,10 +59,9 @@ const tombolMenu=ambilElemen("#burger");
 const menuNavigasi=ambilElemen("#nav");
 const teksTahun=ambilElemen("#tahun");
 
-// ===== Fungsi bantu =====
+//   : :    Currency Formatting & Card Theme Helpers   : :
 const formatRupiah=angka=>"Rp"+angka.toLocaleString("id-ID");
 
-// Contoh: 2350000000 -> "Rp2,35 miliar", 85000000 -> "Rp85 juta"
 const formatHargaSingkat=properti=>{
   const teksHarga=properti.harga>=1e9
     ?(properti.harga/1e9).toLocaleString("id-ID",{maximumFractionDigits:2})+" miliar"
@@ -72,22 +70,23 @@ const formatHargaSingkat=properti=>{
 };
 
 const ikonPerTipe={Rumah:"🏡",Apartemen:"🏢",Ruko:"🏬",Tanah:"🌳"};
-const kelasLatarPerTipe=tipe=>"bg-"+tipe.toLowerCase(); // lihat .bg-rumah dst. di style.css
+const kelasLatarPerTipe=tipe=>"bg-"+tipe.toLowerCase();
 
-// ===== State filter =====
-let statusAktif="Semua";      // Semua | Dijual | Disewa
-let hanyaFavorit=false;       // true = tampilkan favorit saja
-let idFavorit=[];             // id properti yang difavoritkan
+//   : :    Filter State & LocalStorage Persistence   : :
+let statusAktif="Semua";
+let hanyaFavorit=false;
+let idFavorit=[];
 try{idFavorit=JSON.parse(localStorage.getItem("favGriya")||"[]")}catch(error){}
 const simpanFavorit=()=>{try{localStorage.setItem("favGriya",JSON.stringify(idFavorit))}catch(error){}};
 
-// ===== Event: pencarian & filter =====
+//   : :    Dynamic City Dropdown Population   : :
 [...new Set(DAFTAR_PROPERTI.map(properti=>properti.kota))].sort().forEach(namaKota=>{
   const opsiKota=document.createElement("option");
   opsiKota.textContent=namaKota;
   filterKota.appendChild(opsiKota);
 });
 
+//   : :    Search, Filter & Reset Event Listeners   : :
 daftarTombolStatus.forEach(tombol=>tombol.onclick=()=>{
   statusAktif=tombol.dataset.v;
   daftarTombolStatus.forEach(tombolLain=>tombolLain.setAttribute("aria-pressed",tombolLain===tombol));
@@ -119,11 +118,11 @@ tombolReset.onclick=()=>{
   tampilkanDaftarProperti();
 };
 
-// ===== Daftar properti =====
+//   : :    Property Filtering, Sorting & Grid Renderer   : :
 function tampilkanDaftarProperti(){
   const tipeDipilih=filterTipe.value;
   const kotaDipilih=filterKota.value;
-  const hargaMaksimal=+filterHargaMaksimal.value;       // 0 = semua harga
+  const hargaMaksimal=+filterHargaMaksimal.value;
   const minimumKamarTidur=+filterKamarTidur.value;
   const urutan=pilihanUrutan.value;
 
@@ -139,7 +138,7 @@ function tampilkanDaftarProperti(){
   if(urutan==="murah")hasilFilter.sort((propertiA,propertiB)=>propertiA.harga-propertiB.harga);
   else if(urutan==="mahal")hasilFilter.sort((propertiA,propertiB)=>propertiB.harga-propertiA.harga);
   else if(urutan==="luas")hasilFilter.sort((propertiA,propertiB)=>propertiB.luasBangunan-propertiA.luasBangunan);
-  else hasilFilter.sort((propertiA,propertiB)=>propertiB.id-propertiA.id); // terbaru = id terbesar
+  else hasilFilter.sort((propertiA,propertiB)=>propertiB.id-propertiA.id);
 
   teksJumlahHasil.textContent=hasilFilter.length+" properti ditemukan";
   gridProperti.innerHTML="";
@@ -161,7 +160,7 @@ function tampilkanDaftarProperti(){
 
     const tombolHati=kartu.querySelector(".hati");
     tombolHati.onclick=event=>{
-      event.stopPropagation(); // jangan ikut membuka dialog detail
+      event.stopPropagation();
       idFavorit=sedangFavorit?idFavorit.filter(idLain=>idLain!==properti.id):[...idFavorit,properti.id];
       simpanFavorit();
       tampilkanDaftarProperti();
@@ -172,7 +171,7 @@ function tampilkanDaftarProperti(){
   });
 }
 
-// ===== Dialog detail properti =====
+//   : :    Property Detail Modal Controller   : :
 function tampilkanDetailProperti(properti){
   fotoDetail.className="foto "+kelasLatarPerTipe(properti.tipe);
   fotoDetail.innerHTML=`<span class="dikon" aria-hidden="true">${ikonPerTipe[properti.tipe]}</span><button class="dtutup" id="dTutup" aria-label="Tutup detail">×</button>`;
@@ -188,7 +187,7 @@ function tampilkanDetailProperti(properti){
   const pesanWhatsapp=`Halo, saya tertarik dengan "${properti.nama}" (${properti.area}, ${properti.kota}) harga ${formatHargaSingkat(properti)}. Apakah masih tersedia?`;
   tombolWhatsapp.onclick=()=>window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesanWhatsapp)}`,"_blank","noopener");
 
-  const tombolHitungKpr=ambilElemen("#dKPR"); // hanya ada untuk properti Dijual
+  const tombolHitungKpr=ambilElemen("#dKPR");
   if(tombolHitungKpr)tombolHitungKpr.onclick=()=>{
     dialogDetail.close();
     inputHargaKpr.value=properti.harga.toLocaleString("id-ID");
@@ -198,10 +197,9 @@ function tampilkanDetailProperti(properti){
 
   dialogDetail.showModal();
 }
-// klik di area gelap (backdrop) menutup dialog
 dialogDetail.onclick=event=>{if(event.target===dialogDetail)dialogDetail.close()};
 
-// ===== Simulasi KPR =====
+//   : :    KPR Annuity Mortgage Calculator   : :
 function hitungSimulasiKpr(){
   const hargaProperti=+(inputHargaKpr.value.replace(/\D/g,""))||0;
   const persenUangMuka=+sliderUangMuka.value;
@@ -215,7 +213,6 @@ function hitungSimulasiKpr(){
   const pokokPinjaman=hargaProperti-uangMuka;
   const bungaPerBulan=bungaTahunanPersen/100/12;
   const jumlahBulan=tenorTahun*12;
-  // rumus anuitas; jika bunga 0 cukup dibagi rata
   const cicilanPerBulan=bungaPerBulan
     ?pokokPinjaman*bungaPerBulan/(1-Math.pow(1+bungaPerBulan,-jumlahBulan))
     :pokokPinjaman/jumlahBulan;
@@ -229,12 +226,12 @@ function hitungSimulasiKpr(){
 
 inputHargaKpr.oninput=event=>{
   const angkaSaja=event.target.value.replace(/\D/g,"");
-  event.target.value=angkaSaja?(+angkaSaja).toLocaleString("id-ID"):""; // format ribuan otomatis
+  event.target.value=angkaSaja?(+angkaSaja).toLocaleString("id-ID"):"";
   hitungSimulasiKpr();
 };
 [sliderUangMuka,pilihanTenor,sliderBunga].forEach(elemenKpr=>elemenKpr.oninput=hitungSimulasiKpr);
 
-// ===== Agen =====
+//   : :    Agent Cards Renderer   : :
 DAFTAR_AGEN.forEach(agen=>{
   const kartuAgen=document.createElement("article");
   const inisial=agen.nama.split(" ").map(kata=>kata[0]).join("");
@@ -242,7 +239,7 @@ DAFTAR_AGEN.forEach(agen=>{
   kontainerAgen.appendChild(kartuAgen);
 });
 
-// ===== Formulir kontak =====
+//   : :    Contact Form Validation & WhatsApp Redirect   : :
 formKontak.onsubmit=event=>{
   event.preventDefault();
   const nama=inputNamaKontak.value.trim();
@@ -254,7 +251,7 @@ formKontak.onsubmit=event=>{
   window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(`Halo Griya Nusantara, saya ${nama}. Saya ingin ${minat.toLowerCase()}. Detail: ${pesan}`)}`,"_blank","noopener");
 };
 
-// ===== Menu navigasi (mobile) & footer =====
+//   : :    Mobile Navigation Toggle & Dynamic Copyright Year   : :
 tombolMenu.onclick=()=>{
   const menuTerbuka=menuNavigasi.classList.toggle("on");
   tombolMenu.setAttribute("aria-expanded",menuTerbuka);
@@ -262,6 +259,6 @@ tombolMenu.onclick=()=>{
 document.querySelectorAll("#nav a").forEach(tautan=>tautan.onclick=()=>menuNavigasi.classList.remove("on"));
 teksTahun.textContent=new Date().getFullYear();
 
-// ===== Jalankan saat halaman dimuat =====
+//   : :    Initial App Bootstrapping   : :
 tampilkanDaftarProperti();
 hitungSimulasiKpr();

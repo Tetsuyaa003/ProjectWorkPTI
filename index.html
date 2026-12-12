@@ -1,3 +1,4 @@
+<!--   : :    Document Metadata & External Assets   : :   -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,6 +12,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!--   : :    Sticky Header & Main Navigation   : :   -->
 <header>
   <div class="wrap">
     <a class="logo" href="#atas">Griya Mentari <b>Properti</b></a>
@@ -23,6 +26,7 @@
 </header>
 
 <main id="atas">
+  <!--   : :    Hero Banner Section   : :   -->
   <div class="hero">
     <div class="wrap">
       <h1>Temukan hunian yang pas untuk keluarga Anda.</h1>
@@ -30,6 +34,7 @@
     </div>
   </div>
 
+  <!--   : :    Property Search & Filter Bar   : :   -->
   <div class="wrap">
     <form class="cari" id="formCari" aria-label="Pencarian properti">
       <div class="status-tab" id="statusTab" role="group" aria-label="Status properti">
@@ -47,6 +52,7 @@
     </form>
   </div>
 
+  <!--   : :    Company Key Statistics   : :   -->
   <div class="stat"><div class="wrap">
     <div><strong>850+</strong><span>Properti terdaftar</span></div>
     <div><strong>1.200</strong><span>Keluarga terbantu</span></div>
@@ -54,6 +60,7 @@
     <div><strong>100%</strong><span>Legalitas dicek</span></div>
   </div></div>
 
+  <!--   : :    Property Listing Grid & Sorting Controls   : :   -->
   <section id="listing">
     <div class="wrap">
       <h2 class="judul">Properti pilihan</h2>
@@ -70,6 +77,7 @@
     </div>
   </section>
 
+  <!--   : :    Interactive KPR Mortgage Calculator   : :   -->
   <section class="kpr" id="kpr">
     <div class="wrap">
       <div>
@@ -93,6 +101,7 @@
     </div>
   </section>
 
+  <!--   : :    Our Services Grid   : :   -->
   <section id="layanan">
     <div class="wrap">
       <h2 class="judul">Layanan kami</h2>
@@ -108,6 +117,7 @@
     </div>
   </section>
 
+  <!--   : :    Agent Directory Container   : :   -->
   <section id="agen">
     <div class="wrap">
       <h2 class="judul">Agen kami</h2>
@@ -116,6 +126,7 @@
     </div>
   </section>
 
+  <!--   : :    Customer Testimonials   : :   -->
   <section class="testi">
     <div class="wrap">
       <h2 class="judul">Cerita pelanggan</h2>
@@ -128,6 +139,7 @@
     </div>
   </section>
 
+  <!--   : :    Frequently Asked Questions (Accordion)   : :   -->
   <section id="faq">
     <div class="wrap">
       <h2 class="judul">Pertanyaan umum</h2>
@@ -141,6 +153,7 @@
     </div>
   </section>
 
+  <!--   : :    WhatsApp Consultation Contact Form   : :   -->
   <section class="kontak" id="kontak">
     <div class="wrap">
       <div>
@@ -159,13 +172,17 @@
     </div>
   </section>
 </main>
+
+<!--   : :    Site Footer   : :   -->
 <footer>© <span id="tahun"></span> Griya Nusantara Properti. Data properti pada halaman ini adalah contoh.</footer>
 
+<!--   : :    Property Detail Modal Dialog   : :   -->
 <dialog id="dlg" aria-label="Detail properti">
   <div class="foto" id="dFoto"><button class="dtutup" id="dTutup" aria-label="Tutup detail">×</button></div>
   <div class="dbody" id="dBody"></div>
 </dialog>
 
+<!--   : :    Main Script Loader   : :   -->
 <script src="script.js"></script>
 </body>
 </html>
